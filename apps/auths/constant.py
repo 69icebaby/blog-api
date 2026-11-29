@@ -1,0 +1,3 @@
+ACCESS_TOKEN_HEADER = "X-Access-Token"
+REFRESH_TOKEN_HEADER = "X-Refresh-Token"
+INVALID_CREDENTIALS_MESSAGE = "Invalid email or password."

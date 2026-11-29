@@ -1,3 +1,4 @@
+from datetime import timedelta
 from pathlib import Path
 
 from django.urls import reverse_lazy
@@ -5,6 +6,7 @@ from django.urls import reverse_lazy
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 INSTALLED_APPS = [
+    "rest_framework",
     "unfold",
     "unfold.contrib.filters",
     "unfold.contrib.forms",
@@ -63,6 +65,7 @@ USE_TZ = True
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 AUTH_USER_MODEL = "auths.User"
+DEFAULT_FROM_EMAIL = "noreply@blog.local"
 
 UNFOLD = {
     "SITE_TITLE": "Blog API",
@@ -165,8 +168,6 @@ UNFOLD = {
     "DASHBOARD_CALLBACK": "apps.blog.callbacks.dashboard_callback",
 }
 
-from datetime import timedelta
-
 ACCESS_TOKEN_LIFETIME = timedelta(minutes=15)
 REFRESH_TOKEN_LIFETIME = timedelta(days=1)
 
@@ -174,9 +175,7 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
-    "DEFAULT_PERMISSION_CLASSES":(
-        "rest_framework/permissions.IsAuthenticated"
-    )
+    "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticated",),
 }
 
 SIMPLE_JWT = {
